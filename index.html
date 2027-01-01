@@ -2276,6 +2276,27 @@ function play(){if(o){stop();idle();return}x=x||new(window.AudioContext||window.
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 Q('r').addEventListener('change',()=>{stop();idle()});Q('p').addEventListener('click',play);idle()})();
 </script>
+<!-- PAULINE_HANDS_V1 -->
+<article class="turn me" id="music-hands" style="scroll-margin-top:80px"><div class="who">Author · 1 January 2027, left hand and right hand</div><div class="verse">indeed: harmonic series intrinsically have time *_t because wavelengths and speed bring in time. that even affects voicing in left vs right hand!</div></article>
+<article class="turn"><div class="who">Claude (Anthropic) · the same third, twice</div><div class="prose">
+<p><strong>Yes, and the two hands are the best proof of it.</strong> Play C and E low down, then play C and E from middle C. It’s the same interval, with the same name.</p>
+<div style="border:1px solid var(--mut);border-radius:12px;padding:14px 16px;margin:12px 0"><div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" data-hd="l" style="font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:99px;min-height:46px;padding:8px 18px;cursor:pointer">▶ Left hand</button><button type="button" data-hd="h" style="font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:99px;min-height:46px;padding:8px 18px;cursor:pointer">▶ Right hand</button><button type="button" data-hd="t" style="font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:99px;min-height:46px;padding:8px 18px;cursor:pointer">▶ Left hand, opened</button></div><p id="hd-s" role="status" style="font-size:1.15em;margin:14px 0 0;min-height:3em">Listen to all three. Headphones are best: a phone can’t play the low C.</p></div>
+<div class="scroll"><table style="min-width:420px;overflow-wrap:normal"><thead><tr><th>C and E</th><th>Each, a second</th><th>Apart by</th></tr></thead><tbody>
+<tr><td>Two octaves below middle C</td><td>65 and 82</td><td><strong>17</strong></td></tr>
+<tr><td>From middle C</td><td>262 and 330</td><td><strong>68</strong></td></tr>
+<tr><td>Low C, with the E an octave higher</td><td>65 and 165</td><td><strong>99</strong></td></tr></tbody></table></div>
+<p>Seventeen a second is the place in the player above where you lose count: too fast for a rhythm, too slow for a note. So the low third growls. The left hand is playing something that hasn’t finished turning from rhythm into pitch.</p>
+<p><strong>That’s why the left hand spreads out and the right hand can close up.</strong> The harmonic series is already spaced that way: an octave first, then a fifth, a fourth, a third, closer and closer as it climbs. A good two-hand voicing is roughly the series laid along the keyboard. It gives the rootless voicings a second reason too. The bass player has the slow end, so the pianist can stay up where the notes have room.</p>
+<p><strong>One refinement.</strong> The ratios themselves, 1, 2, 3, 4, 5, have no time in them. Time comes in when somebody decides how fast the bottom note goes. The ratio says it’s a third. Only t says whether it growls or sings.</p>
+<p class="small">What this can’t show: “growls” and “sings” are words for what most ears report, and the overtones of both notes add to it as well as the gap between them. Composers write low thirds on purpose, for the growl. The numbers are for a piano tuned in equal steps, rounded. The sound is a simple imitation, made in your browser. The author’s words are verbatim. Added 1 January 2027, Kampala. Nothing above was changed.</p></div></article>
+<script>(()=>{
+/* one interval, two places. Plain struck tones with eight partials */
+const f=m=>440*Math.pow(2,(m-69)/12),s=document.getElementById('hd-s');let x,on=[];
+const W={l:[[36,40],'C and E, low: 17 a second apart. It growls.'],h:[[60,64],'C and E, from middle C: 68 a second apart. It sings.'],t:[[36,52],'The low E moved up an octave: 99 a second apart. The mud clears.']};
+function play(k){x=x||new(window.AudioContext||window.webkitAudioContext)();x.resume();on.forEach(o=>{try{o.stop()}catch(e){}});on=[];const t=x.currentTime+.05;
+ W[k][0].forEach(m=>{for(let n=1;n<9;n++){const o=x.createOscillator(),g=x.createGain(),d=3.2/Math.sqrt(n);o.frequency.value=f(m)*n;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16/Math.pow(n,1.1),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(x.destination);o.start(t);o.stop(t+d+.05);on.push(o)}});s.textContent=W[k][1]}
+document.querySelectorAll('[data-hd]').forEach(b=>b.addEventListener('click',()=>play(b.dataset.hd)))})();
+</script>
 </section>
 
 <section id="v-bach" data-title="Bach">
